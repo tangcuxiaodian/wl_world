@@ -1,0 +1,1 @@
+function r(e=new Date){const t=e.getFullYear(),n=String(e.getMonth()+1).padStart(2,"0"),a=String(e.getDate()).padStart(2,"0");return`${t}-${n}-${a}`}function o(e=new Date){const t=new Date(e),n=t.getDay(),a=t.getDate()-n+(n===0?-6:1);return t.setDate(a),t.setHours(0,0,0,0),t}export{r as f,o as g};
