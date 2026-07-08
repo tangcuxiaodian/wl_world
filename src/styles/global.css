@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== 全局重置 & 基础样式 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+/* iPhone 底部安全区 */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* ===== 磨砂玻璃工具类 ===== */
+@layer components {
+  /* 基础磨砂玻璃卡片 */
+  .glass-card {
+    @apply backdrop-blur-md bg-white/10 border border-white/20 rounded-2xl shadow-glass;
+  }
+  .glass-card-light {
+    @apply backdrop-blur-md bg-white/15 border border-white/25 rounded-2xl shadow-glass;
+  }
+  .glass-card-dark {
+    @apply backdrop-blur-md bg-black/20 border border-white/10 rounded-2xl shadow-glass;
+  }
+
+  /* 磨砂玻璃卡片 hover 动效 */
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 ease-out;
+    &:hover {
+      @apply shadow-glass-lg -translate-y-1;
+    }
+  }
+
+  /* 磨砂玻璃按钮 */
+  .glass-btn {
+    @apply backdrop-blur-md bg-white/15 border border-white/25 rounded-xl px-5 py-2.5
+           text-white font-medium transition-all duration-200
+           hover:bg-white/25 hover:shadow-glass active:scale-95;
+  }
+  .glass-btn-sm {
+    @apply glass-btn text-sm px-3 py-1.5 rounded-lg;
+  }
+  .glass-btn-lg {
+    @apply glass-btn text-lg px-8 py-3 rounded-xl;
+  }
+
+  /* 磨砂玻璃输入框 */
+  .glass-input {
+    @apply backdrop-blur-md bg-white/10 border border-white/20 rounded-xl px-4 py-2.5
+           text-white placeholder-white/40 outline-none transition-all duration-200
+           focus:border-white/40 focus:bg-white/15 focus:shadow-glass-sm;
+  }
+
+  /* 磨砂玻璃弹窗 */
+  .glass-modal {
+    @apply glass-card p-6 max-w-lg w-full animate-slide-up;
+  }
+
+  /* 全屏背景 */
+  .bg-fullscreen {
+    @apply fixed inset-0 w-full h-full object-cover -z-10;
+  }
+  .bg-overlay {
+    @apply fixed inset-0 -z-10;
+    background: linear-gradient(135deg, rgba(15, 15, 35, 0.6) 0%, rgba(15, 15, 35, 0.4) 50%, rgba(15, 15, 35, 0.65) 100%);
+  }
+
+  /* 子标签 */
+  .sub-tab {
+    @apply px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 cursor-pointer
+           text-white/60 hover:text-white hover:bg-white/10;
+  }
+  .sub-tab-active {
+    @apply sub-tab text-white bg-white/15;
+  }
+}
+
+/* ===== TipTap 编辑器样式覆盖 ===== */
+.tiptap-editor {
+  @apply prose prose-invert max-w-none;
+}
+.tiptap-editor .ProseMirror {
+  @apply outline-none min-h-[200px] px-4 py-3;
+}
+.tiptap-editor .ProseMirror p.is-editor-empty:first-child::before {
+  @apply text-white/30;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+.tiptap-editor .ProseMirror h1 { @apply text-2xl font-bold mb-2; }
+.tiptap-editor .ProseMirror h2 { @apply text-xl font-semibold mb-2; }
+.tiptap-editor .ProseMirror h3 { @apply text-lg font-medium mb-1; }
+.tiptap-editor .ProseMirror ul { @apply list-disc pl-5; }
+.tiptap-editor .ProseMirror ol { @apply list-decimal pl-5; }
+.tiptap-editor .ProseMirror blockquote {
+  @apply border-l-2 border-white/30 pl-4 italic text-white/70;
+}
+.tiptap-editor .ProseMirror code {
+  @apply bg-white/10 rounded px-1.5 py-0.5 text-sm font-mono;
+}
+.tiptap-editor .ProseMirror pre {
+  @apply bg-white/10 rounded-lg p-4 font-mono text-sm overflow-x-auto;
+}
